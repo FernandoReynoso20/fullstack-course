@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David's Ristorante Della Piazza</title>
+  <!-- Bootstrap 3 CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <style>
+    /* ===== GENERAL ===== */
+    body {
+      font-family: Georgia, serif;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #f9f3e8;
+      border-bottom: 2px solid #c8a96e;
+      margin-bottom: 0;
+    }
+    .navbar-brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #7b4f2e !important;
+      letter-spacing: 1px;
+    }
+    .navbar-nav > li > a {
+      color: #555 !important;
+      font-size: 15px;
+    }
+    .navbar-nav > li > a:hover {
+      color: #7b4f2e !important;
+      background-color: transparent !important;
+    }
+    .navbar-toggle {
+      display: inline-block !important;
+      float: none;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+    .navbar-toggle .icon-bar {
+      background-color: #7b4f2e;
+    }
+
+    /* ===== JUMBOTRON / HERO ===== */
+    .jumbotron {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                  url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+    .jumbotron h1 {
+      font-size: 52px;
+      letter-spacing: 3px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .jumbotron p {
+      font-size: 20px;
+      margin-top: 15px;
+      font-style: italic;
+    }
+    .jumbotron .btn {
+      margin-top: 20px;
+      background-color: #c8a96e;
+      border: none;
+      color: #fff;
+      padding: 12px 32px;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .jumbotron .btn:hover {
+      background-color: #a8863e;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      text-align: center;
+      margin: 50px 0 30px;
+      font-size: 32px;
+      color: #7b4f2e;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #c8a96e;
+      margin: 10px auto 0;
+    }
+
+    /* ===== MENU TILES ===== */
+    .menu-item {
+      text-align: center;
+      padding: 20px 15px;
+      margin-bottom: 30px;
+      border: 1px solid #e8dcc8;
+      border-radius: 6px;
+      background: #fffdf8;
+      transition: box-shadow 0.2s;
+    }
+    .menu-item:hover {
+      box-shadow: 0 4px 16px rgba(200,169,110,0.25);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+    .menu-item h4 {
+      color: #7b4f2e;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .menu-item p {
+      font-size: 14px;
+      color: #777;
+    }
+    .menu-item .price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #c8a96e;
+      margin-top: 10px;
+    }
+
+    /* ===== MAP / CONTACT SECTION ===== */
+    #contact {
+      background: #f9f3e8;
+      padding: 50px 0;
+    }
+    #contact address {
+      font-size: 16px;
+      line-height: 2;
+    }
+    #contact iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 6px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #3d2b1f;
+      color: #c8a96e;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== HOURS TABLE ===== */
+    #hours {
+      padding: 50px 0;
+    }
+    .hours-table th {
+      background-color: #7b4f2e;
+      color: #fff;
+    }
+    .hours-table td, .hours-table th {
+      padding: 10px 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu" style="display:inline-block; float:none;">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="#">&#127829; David's Ristorante</a>
+      </div>
+      <div class="collapse navbar-collapse" id="navbar-menu">
+        <ul class="nav navbar-nav navbar-right">
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              Menu <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="#menu">Starters</a></li>
+              <li><a href="#menu">Pasta &amp; Risotto</a></li>
+              <li><a href="#menu">Pizza</a></li>
+              <li role="separator" class="divider"></li>
+              <li><a href="#menu">Desserts &amp; Drinks</a></li>
+            </ul>
+          </li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Spacer for fixed navbar -->
+  <div style="margin-top:50px;"></div>
+
+  <!-- ===== HERO / JUMBOTRON ===== -->
+  <div class="jumbotron">
+    <h1>David's Ristorante<br><small style="color:#c8a96e; font-size:0.5em; letter-spacing:4px;">DELLA PIAZZA</small></h1>
+    <p>Authentic Italian cuisine in the heart of the city</p>
+    <a href="#menu" class="btn btn-lg">Explore Our Menu</a>
+  </div>
+
+  <!-- ===== MENU SECTION ===== -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title">Our Menu</h2>
+      <div class="row">
+
+        <div class="col-xs-12 col-sm-6 col-md-4">
+          <div class="menu-item">
+            <h4>Bruschetta al Pomodoro</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="price">$8.50</div>
+          </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-4">
+          <div class="menu-item">
+            <h4>Tagliatelle al Ragù</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="price">$18.00</div>
+          </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-4">
+          <div class="menu-item">
+            <h4>Pizza Margherita</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="price">$15.00</div>
+          </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-4">
+          <div class="menu-item">
+            <h4>Risotto ai Funghi</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="price">$19.50</div>
+          </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-4">
+          <div class="menu-item">
+            <h4>Tiramisù Classico</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="price">$9.00</div>
+          </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-4">
+          <div class="menu-item">
+            <h4>Vino della Casa</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="price">$9.00</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS SECTION ===== -->
+  <section id="hours">
+    <div class="container">
+      <h2 class="section-title">Hours &amp; Reservations</h2>
+      <div class="row">
+        <div class="col-sm-8 col-sm-offset-2">
+          <table class="table table-bordered hours-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Lunch</th>
+                <th>Dinner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Monday – Friday</td><td>12:00 PM – 3:00 PM</td><td>6:00 PM – 10:00 PM</td></tr>
+              <tr><td>Saturday</td><td>12:00 PM – 4:00 PM</td><td>5:30 PM – 11:00 PM</td></tr>
+              <tr><td>Sunday</td><td>11:00 AM – 4:00 PM</td><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="text-center" style="font-style:italic; color:#888;">
+            Reservations recommended on weekends. Call <strong>(555) 123-4567</strong> or book online.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Find Us</h2>
+      <div class="row">
+        <div class="col-sm-6">
+          <address>
+            <strong>David's Ristorante della Piazza</strong><br>
+            123 Italian Way, Suite 1<br>
+            Baltimore, MD 21218<br>
+            <br>
+            <abbr title="Phone">Tel:</abbr> (555) 123-4567<br>
+            <abbr title="Email">Email:</abbr> <a href="mailto:info@davidsristorante.com">info@davidsristorante.com</a>
+          </address>
+        </div>
+        <div class="col-sm-6">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3085.0!2d-76.6!3d39.33!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDE5JzQ4LjAiTiA3NsKwMzYnMDAuMCJX!5e0!3m2!1sen!2sus!4v1600000000000"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" style="padding: 50px 0;">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <div class="row">
+        <div class="col-sm-8 col-sm-offset-2 text-center">
+          <p style="font-size:17px; line-height:1.9; color:#555;">
+            David's Ristorante della Piazza has been serving authentic Italian food since 1987.
+            Our recipes come from generations of culinary tradition, using only the finest
+            imported ingredients — from San Marzano tomatoes to aged Parmigiano-Reggiano.
+            We believe food is about community, warmth, and love. <em>Benvenuti!</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2024 David's Ristorante della Piazza. All rights reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS dependencies -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+</body>
+</html>
